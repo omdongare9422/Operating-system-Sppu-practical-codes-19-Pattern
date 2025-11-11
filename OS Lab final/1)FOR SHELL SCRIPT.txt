@@ -1,0 +1,46 @@
+1)FOR SHELL SCRIPT
+chmod +x 1b.sh
+./1b.sh
+
+2A) parents : gcc 2A\ parents.c -o parent , ./parent
+2B) gcc 2b\ child.c -o child , ./parent , ./child
+
+3) Compile Command: gcc cpu_scheduler.c -o scheduler 
+          RUN :./scheduler
+
+4A) Producer/Consumer (Pthreads)	
+Compile: gcc pruducer.c -o producer -pthread
+Run: ./producer
+4B) Producer/Consumer (Mutex Sim)
+    Compile: gcc consumer.c -o consumer
+    Run: ./consumer
+
+5)Banker's Algorithm (assi 5 os lab.c)	
+      Compile: gcc assi\ 5\ os\ lab.c -o bankers
+      Run: ./bankers
+6) Paging Algorithms (os 6.c)	
+   Compile: gcc os\ 6.c -o pages
+   Run: ./pages
+
+
+7A) gcc writer_7A.c -o writer
+gcc counter_7A.c -o counter
+Terminal 1	./writer	It will block after opening the pipe until you run the counter program in Terminal 2.
+Terminal 2	./counter	It will block until the writer sends the message.
+
+
+7B) Shared Memory	
+Compile Steps: (Assumes you have manually split Program 7B.c into SharedMemory.c, Writer.c, and Reader.c)
+1. gcc -c SharedMemory.c
+2. gcc Writer.c SharedMemory.o -o writer
+3. gcc Reader.c SharedMemory.o -o reader
+
+This demonstrates the fastest IPC method. Both writer and reader map the same memory segment into their address space.
+Run Steps (Two Terminals):
+1. Terminal 1: ./writer (Enter 3 numbers).
+2. Terminal 2: ./reader
+Cleanup: Use ipcrm -m <shm_id> to fully remove the segment after use.
+
+8)Disk Scheduling (OS 8.c)	
+Compile: gcc OS\ 8.c -o disk
+Run: ./disk
